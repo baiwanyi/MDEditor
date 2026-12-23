@@ -1,11 +1,11 @@
+# MDEditor
+
+> React Markdown 富文本编辑器：所见即所得、块级原文回写，支持划词批注、斜杠命令、表格与 AI 辅助写作。
+
 [![npm version](https://img.shields.io/npm/v/@baiwanyi/mdeditor.svg)](https://www.npmjs.com/package/@baiwanyi/mdeditor)
 [![CI](https://github.com/baiwanyi/MDEditor/actions/workflows/ci.yml/badge.svg)](https://github.com/baiwanyi/MDEditor/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/@baiwanyi/mdeditor.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-
-# MDEditor
-
-> MDEditor — React Markdown 富文本编辑器：所见即所得、块级原文回写，支持划词批注、斜杠命令、表格与 AI 辅助写作。
 
 提供统一的 `options` 配置入口、主题系统与插件机制，并开放查找导航、AI 查询与写作、上传等扩展点。
 

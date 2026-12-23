@@ -5,7 +5,27 @@
  * 关键约束：host 仅随能力开关重建，其余状态通过 ref 读取，避免日志与 UI 更新打断输入；
  * 上传与 AI 查询均为本地模拟，不依赖任何后端服务或 VSCode API。
  */
-import { Clock } from 'lucide-react'
+import {
+    Activity,
+    ArrowLeft,
+    Clock,
+    Code2,
+    Copy,
+    Crosshair,
+    FileText,
+    Image,
+    ImagePlus,
+    Info,
+    List,
+    RefreshCw,
+    RotateCcw,
+    Save,
+    SlidersHorizontal,
+    Sparkles,
+    Trash2,
+    Type,
+    Upload,
+} from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { applyBlockEdits, buildEdits, readEditorSnapshot } from '@/core/docCodec'
@@ -929,73 +949,100 @@ export function ExampleApp(): JSX.Element {
     return (
         <div className="demo-app" data-shell-theme={shellTheme}>
             <header className="demo-header">
-                <div className="demo-title">
-                    @baiwanyi/mdeditor <small>全功能 HTML 示例 · {activePath}</small>
+                <div className="demo-brand">
+                    <div className="demo-brand-mark" aria-hidden="true">
+                        <Sparkles size={18} />
+                    </div>
+                    <div className="demo-brand-name">
+                        MDEditor
+                        <small>全功能示例</small>
+                        <span className="demo-version">v0.1.0</span>
+                    </div>
+                    <span className="demo-path-pill" title={activePath}>
+                        <FileText size={12} />
+                        <span>{activePath}</span>
+                    </span>
                 </div>
                 <div className="demo-toolbar">
-                    {activePath === DEMO_PATH ? null : (
+                    <div className="demo-toolbar-group">
+                        {activePath === DEMO_PATH ? null : (
+                            <button
+                                className="demo-btn"
+                                type="button"
+                                onClick={(): void => {
+                                    void openDocument('./full-feature.md')
+                                }}
+                            >
+                                <ArrowLeft size={14} />
+                                返回主文档
+                            </button>
+                        )}
+                        <select
+                            aria-label="主题"
+                            className="demo-select"
+                            value={theme}
+                            onChange={(event): void => {
+                                setTheme(event.target.value as ThemeMode)
+                            }}
+                        >
+                            <option value="auto">主题：自动</option>
+                            <option value="light">主题：亮色</option>
+                            <option value="dark">主题：暗色</option>
+                            <option value="brand">主题：品牌自定义</option>
+                        </select>
+                    </div>
+                    <div className="demo-toolbar-group">
                         <button
                             className="demo-btn"
                             type="button"
                             onClick={(): void => {
-                                void openDocument('./full-feature.md')
+                                void editorRef.current?.flush()
                             }}
                         >
-                            返回主文档
+                            <RefreshCw size={14} />
+                            立即同步
                         </button>
-                    )}
-                    <select
-                        aria-label="主题"
-                        className="demo-select"
-                        value={theme}
-                        onChange={(event): void => {
-                            setTheme(event.target.value as ThemeMode)
-                        }}
-                    >
-                        <option value="auto">主题：自动</option>
-                        <option value="light">主题：亮色</option>
-                        <option value="dark">主题：暗色</option>
-                        <option value="brand">主题：品牌自定义</option>
-                    </select>
-                    <button
-                        className="demo-btn"
-                        type="button"
-                        onClick={(): void => {
-                            void editorRef.current?.flush()
-                        }}
-                    >
-                        立即同步
-                    </button>
-                    <button
-                        className="demo-btn"
-                        type="button"
-                        onClick={(): void => {
-                            void editorRef.current?.reload()
-                        }}
-                    >
-                        重载快照
-                    </button>
-                    <button
-                        className="demo-btn"
-                        type="button"
-                        onClick={(): void => {
-                            void host.save(activePath)
-                        }}
-                    >
-                        保存
-                    </button>
-                    <button className="demo-btn" type="button" onClick={handleInsertText}>
-                        插入文本
-                    </button>
-                    <button className="demo-btn" type="button" onClick={handleInsertImage}>
-                        插入图片
-                    </button>
-                    <button className="demo-btn" type="button" onClick={handleReveal}>
-                        定位文本
-                    </button>
-                    <button className="demo-btn demo-btn-primary" type="button" onClick={handleResetDemo}>
-                        恢复示例
-                    </button>
+                        <button
+                            className="demo-btn"
+                            type="button"
+                            onClick={(): void => {
+                                void editorRef.current?.reload()
+                            }}
+                        >
+                            <RotateCcw size={14} />
+                            重载快照
+                        </button>
+                        <button
+                            className="demo-btn"
+                            type="button"
+                            onClick={(): void => {
+                                void host.save(activePath)
+                            }}
+                        >
+                            <Save size={14} />
+                            保存
+                        </button>
+                    </div>
+                    <div className="demo-toolbar-group">
+                        <button className="demo-btn" type="button" onClick={handleInsertText}>
+                            <Type size={14} />
+                            插入文本
+                        </button>
+                        <button className="demo-btn" type="button" onClick={handleInsertImage}>
+                            <ImagePlus size={14} />
+                            插入图片
+                        </button>
+                        <button className="demo-btn" type="button" onClick={handleReveal}>
+                            <Crosshair size={14} />
+                            定位文本
+                        </button>
+                    </div>
+                    <div className="demo-toolbar-group">
+                        <button className="demo-btn demo-btn-primary" type="button" onClick={handleResetDemo}>
+                            <Sparkles size={14} />
+                            恢复示例
+                        </button>
+                    </div>
                 </div>
             </header>
             <div className="demo-body">
@@ -1011,13 +1058,18 @@ export function ExampleApp(): JSX.Element {
                     <div className="demo-tabs" role="tablist">
                         {(
                             [
-                                ['status', '状态'],
-                                ['markdown', 'Markdown'],
-                                ['capabilities', '能力'],
-                                ['assets', '资源'],
-                                ['log', '日志'],
+                                ['status', '状态', Activity, null],
+                                ['markdown', 'Markdown', Code2, null],
+                                [
+                                    'capabilities',
+                                    '能力',
+                                    SlidersHorizontal,
+                                    `${activeCapabilities.length}/${ALL_CAPABILITIES.length}`,
+                                ],
+                                ['assets', '资源', Image, assetEntries.length],
+                                ['log', '日志', List, logs.length],
                             ] as const
-                        ).map(([tab, label]): JSX.Element => (
+                        ).map(([tab, label, Icon, badge]): JSX.Element => (
                             <button
                                 key={tab}
                                 aria-selected={activeTab === tab}
@@ -1031,57 +1083,86 @@ export function ExampleApp(): JSX.Element {
                                     }
                                 }}
                             >
+                                <Icon size={13} />
                                 {label}
+                                {badge === null || badge === 0 ? null : <span className="demo-tab-badge">{badge}</span>}
                             </button>
                         ))}
                     </div>
                     <div className="demo-panel">
                         {activeTab === 'status' ? (
                             <>
-                                <p className="demo-hint">
-                                    选中正文体验划线、批注、AI 查询与加入对话；输入 <code>/</code> 唤起斜杠菜单。
-                                    右侧文档操作菜单提供加入 AI 对话、CodeBuddy 与复制全文。
-                                </p>
+                                <div className="demo-guide">
+                                    <Info size={15} />
+                                    <span>
+                                        选中正文体验划线、批注、AI 查询与加入对话；输入 <code>/</code> 唤起斜杠菜单。
+                                        右侧文档操作菜单提供加入 AI 对话、CodeBuddy 与复制全文。
+                                    </span>
+                                </div>
                                 <div className="demo-stats">
                                     <div className="demo-stat">
-                                        <span>文档版本</span>
+                                        <span className="demo-stat-head">
+                                            <Activity size={12} />
+                                            文档版本
+                                        </span>
                                         <strong>{documentState.version}</strong>
                                     </div>
                                     <div className="demo-stat">
-                                        <span>正文字符</span>
+                                        <span className="demo-stat-head">
+                                            <FileText size={12} />
+                                            正文字符
+                                        </span>
                                         <strong>{documentState.content.length}</strong>
                                     </div>
                                     <div className="demo-stat">
-                                        <span>标注条数</span>
+                                        <span className="demo-stat-head">
+                                            <Sparkles size={12} />
+                                            标注条数
+                                        </span>
                                         <strong>{annotations.length}</strong>
                                     </div>
                                     <div className="demo-stat">
-                                        <span>查询历史</span>
+                                        <span className="demo-stat-head">
+                                            <Clock size={12} />
+                                            查询历史
+                                        </span>
                                         <strong>{history.length}</strong>
                                     </div>
                                     <div className="demo-stat">
-                                        <span>上传资源</span>
+                                        <span className="demo-stat-head">
+                                            <Image size={12} />
+                                            上传资源
+                                        </span>
                                         <strong>{assetEntries.length}</strong>
                                     </div>
                                     <div className="demo-stat">
-                                        <span>启用能力</span>
+                                        <span className="demo-stat-head">
+                                            <SlidersHorizontal size={12} />
+                                            启用能力
+                                        </span>
                                         <strong>
                                             {activeCapabilities.length} / {ALL_CAPABILITIES.length}
                                         </strong>
                                     </div>
                                 </div>
-                                <div className="demo-section-title">最近选区</div>
-                                <p className="demo-hint">
+                                <div className="demo-section-title">
+                                    <FileText size={13} />
+                                    最近选区
+                                </div>
+                                <div className="demo-quote" data-filled={lastSelection !== ''}>
                                     {lastSelection === '' ? '尚未选中文本' : `「${lastSelection}」`}
-                                </p>
-                                <div className="demo-section-title">最近查询</div>
+                                </div>
+                                <div className="demo-section-title">
+                                    <Clock size={13} />
+                                    最近查询
+                                </div>
                                 {history.length === 0 ? (
                                     <p className="demo-hint">
                                         选中文字后点击工具条「查询」，将在此显示流式结果与缓存记录。
                                     </p>
                                 ) : (
                                     history.slice(0, 3).map((entry): JSX.Element => (
-                                        <div className="demo-stat" key={entry.id} style={{ marginBottom: 6 }}>
+                                        <div className="demo-history-card" key={entry.id}>
                                             <span>
                                                 {entry.question || '默认问题'} · 「{entry.quote.slice(0, 40)}」
                                             </span>
@@ -1112,6 +1193,7 @@ export function ExampleApp(): JSX.Element {
                                         type="button"
                                         onClick={handleApplyMarkdownDraft}
                                     >
+                                        <Copy size={14} />
                                         覆盖文档（外部修改）
                                     </button>
                                     <button
@@ -1122,6 +1204,7 @@ export function ExampleApp(): JSX.Element {
                                             markdownInputRef.current?.focus()
                                         }}
                                     >
+                                        <RefreshCw size={14} />
                                         同步最新原文
                                     </button>
                                     <button
@@ -1131,6 +1214,7 @@ export function ExampleApp(): JSX.Element {
                                             fileInputRef.current?.click()
                                         }}
                                     >
+                                        <Upload size={14} />
                                         上传图片 / 文件
                                     </button>
                                 </div>
@@ -1167,7 +1251,7 @@ export function ExampleApp(): JSX.Element {
                                     <code>@images/uploads/...</code> 引用。此处展示已上传图片的 data URL 预览。
                                 </p>
                                 {assetEntries.length === 0 ? (
-                                    <p className="demo-hint">暂无上传资源</p>
+                                    <div className="demo-empty">暂无上传资源</div>
                                 ) : (
                                     <div className="demo-asset-grid">
                                         {assetEntries.map(([path, dataUrl]): JSX.Element => (
@@ -1193,19 +1277,22 @@ export function ExampleApp(): JSX.Element {
                                             setLogs([])
                                         }}
                                     >
+                                        <Trash2 size={14} />
                                         清空
                                     </button>
                                 </div>
                                 <div className="demo-log" style={{ marginTop: 8 }}>
                                     {logs.length === 0 ? (
-                                        <p className="demo-hint">暂无事件</p>
+                                        <div className="demo-empty">暂无事件</div>
                                     ) : (
                                         logs.map((entry): JSX.Element => (
                                             <div className="demo-log-item" data-kind={entry.kind} key={entry.id}>
-                                                <span className="demo-log-meta">{entry.time} · </span>
-                                                <strong>{entry.label}</strong>
+                                                <div className="demo-log-head">
+                                                    <strong>{entry.label}</strong>
+                                                    <span className="demo-log-meta">{entry.time}</span>
+                                                </div>
                                                 {entry.detail === '' ? null : (
-                                                    <div className="demo-log-meta">{entry.detail}</div>
+                                                    <div className="demo-log-detail">{entry.detail}</div>
                                                 )}
                                             </div>
                                         ))

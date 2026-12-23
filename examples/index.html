@@ -1,0 +1,17 @@
+<!doctype html>
+<!--
+  全功能示例页 HTML 骨架：承载顶部工具栏、编辑器挂载点与右侧状态 / 能力 / 日志面板。
+  复用约定：编辑器的视觉令牌与工具类全部来自 @baiwanyi/mdeditor/styles.css，本页只定义宿主外壳样式。
+  关键约束：示例页不依赖 VSCode 或后端服务，所有宿主能力在 main.tsx 中以内存与 localStorage 模拟。
+-->
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>@baiwanyi/mdeditor · 全功能示例</title>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="./main.tsx"></script>
+    </body>
+</html>

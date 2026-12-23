@@ -1,0 +1,148 @@
+{
+    "name": "@baiwanyi/mdeditor",
+    "displayName": "Markdown 富文本编辑器",
+    "description": "宿主无关的 React Markdown 富文本编辑器组件库，提供块级回写、划词批注、斜杠命令、主题定制与插件扩展",
+    "version": "0.1.0",
+    "private": false,
+    "license": "MIT",
+    "author": "Baiwanyi",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/baiwanyi/MDEditor.git"
+    },
+    "homepage": "https://github.com/baiwanyi/MDEditor#readme",
+    "bugs": {
+        "url": "https://github.com/baiwanyi/MDEditor/issues"
+    },
+    "keywords": [
+        "markdown",
+        "editor",
+        "wysiwyg",
+        "tiptap",
+        "react",
+        "gfm",
+        "rich-text"
+    ],
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        },
+        "./styles.css": "./dist/styles.css",
+        "./core": {
+            "types": "./dist/core/index.d.ts",
+            "import": "./dist/core.js",
+            "require": "./dist/core.cjs"
+        },
+        "./theme": {
+            "types": "./dist/theme/index.d.ts",
+            "import": "./dist/theme.js",
+            "require": "./dist/theme.cjs"
+        },
+        "./plugins": {
+            "types": "./dist/plugins/index.d.ts",
+            "import": "./dist/plugins.js",
+            "require": "./dist/plugins.cjs"
+        },
+        "./adapters/vscode-webview": {
+            "types": "./dist/adapters/vscode-webview/index.d.ts",
+            "import": "./dist/adapters/vscode-webview.js"
+        },
+        "./adapters/browser": {
+            "types": "./dist/adapters/browser/index.d.ts",
+            "import": "./dist/adapters/browser.js"
+        }
+    },
+    "scripts": {
+        "build": "vite build && tsc -p tsconfig.build.json",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "test": "vitest run",
+        "audit": "pnpm audit",
+        "example": "vite --config examples/vite.config.ts",
+        "example:build": "vite build --config examples/vite.config.ts",
+        "verify": "pnpm run typecheck && pnpm run lint && pnpm run test && pnpm run audit && prettier --check src __tests__ examples package.json eslint.config.mjs",
+        "pack": "pnpm run build && pnpm pack"
+    },
+    "peerDependencies": {
+        "react": ">=19",
+        "react-dom": ">=19"
+    },
+    "dependencies": {
+        "@tiptap/core": "^3.35.1",
+        "@tiptap/extension-drag-handle-react": "^3.35.1",
+        "@tiptap/extension-image": "^3.35.1",
+        "@tiptap/extension-placeholder": "3.35.1",
+        "@tiptap/extension-table": "^3.35.1",
+        "@tiptap/extension-task-item": "^3.35.1",
+        "@tiptap/extension-task-list": "^3.35.1",
+        "@tiptap/extension-unique-id": "^3.35.1",
+        "@tiptap/pm": "^3.35.1",
+        "@tiptap/react": "^3.35.1",
+        "@tiptap/starter-kit": "^3.35.1",
+        "@tiptap/suggestion": "^3.35.1",
+        "class-variance-authority": "^0.7.1",
+        "cn": "^0.5.2",
+        "lucide-react": "^1.87.0",
+        "next-themes": "^0.4.6",
+        "radix-ui": "^1.8.1",
+        "react-markdown": "^10.1.0",
+        "rehype-parse": "^9.0.1",
+        "rehype-remark": "^10.0.1",
+        "rehype-stringify": "^10.0.1",
+        "remark-gfm": "^4.0.1",
+        "remark-parse": "^11.0.0",
+        "remark-rehype": "^11.1.2",
+        "remark-stringify": "^11.0.0",
+        "sonner": "^2.0.8",
+        "unified": "^11.0.5",
+        "unist-util-visit": "^5.2.0"
+    },
+    "devDependencies": {
+        "@base-ui/react": "^1.9.0",
+        "@eslint-react/eslint-plugin": "^5.30.8",
+        "@eslint/js": "^10.0.1",
+        "@tailwindcss/vite": "^4.3.5",
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.14",
+        "@types/hast": "^3.0.5",
+        "@types/mdast": "^4.0.4",
+        "@types/node": "^26.6.11",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "@types/unist": "^3.0.3",
+        "@typescript/native": "npm:typescript@^7.0.2",
+        "@vitejs/plugin-react": "^6.3.1",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "eslint-import-resolver-typescript": "^4.4.6",
+        "eslint-plugin-import-x": "^4.19.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.8",
+        "globals": "^17.15.0",
+        "jsdom": "^31.0.1",
+        "prettier": "^3.10.2",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "tailwindcss": "^4.3.5",
+        "tw-animate-css": "^1.4.0",
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "typescript-eslint": "^8.74.0",
+        "vite": "^8.4.1",
+        "vitest": "^5.1.2"
+    }
+}

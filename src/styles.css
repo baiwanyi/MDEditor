@@ -1,0 +1,140 @@
+/**
+ * 组件库样式入口：编译 Tailwind 工具类并把编辑器组件的全部视觉令牌收敛到 .md-editor-root 作用域。
+ * 复用约定：令牌语义与 VSCode 主题变量保持同源，消费方既可注入 --vscode-*，也可覆盖 --md-editor-*；
+ * 所有 --vscode-* 引用均带默认回退值，脱离 VSCode 宿主时仍是可读界面。
+ * 关键约束：作用域限定在 .md-editor-root，不写 body / :root 全局规则，避免污染嵌入方页面；
+ * 编辑区高度由外层容器决定，.zhai-editor 固定为 100%。
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './editor/editor.css';
+
+@source './editor';
+@source './ui';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--md-editor-font-family, var(--vscode-font-family, sans-serif));
+    --font-sans: var(--md-editor-font-family, var(--vscode-font-family, sans-serif));
+    --font-mono: var(--md-editor-font-code, var(--vscode-editor-font-family, monospace));
+    --text-base: var(--md-editor-font-size, var(--vscode-font-size, 13px));
+    --color-placeholder: var(--placeholder);
+    --color-input-background: var(--input-background);
+    --color-primary-hover: var(--primary-hover);
+    --color-code-background: var(--code-background);
+    --color-quote-background: var(--quote-background);
+    --color-quote-border: var(--quote-border);
+    --color-link: var(--link);
+    --shadow-widget: var(--widget-shadow);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.md-editor-root {
+    --background: var(--md-editor-background, var(--vscode-editor-background, #ffffff));
+    --foreground: var(--md-editor-foreground, var(--vscode-editor-foreground, #1f2328));
+    --card: var(--md-editor-card, var(--vscode-editorWidget-background, #f6f8fa));
+    --card-foreground: var(--md-editor-card-foreground, var(--vscode-editorWidget-foreground, #1f2328));
+    --popover: var(--md-editor-popover, var(--vscode-editorWidget-background, #f6f8fa));
+    --popover-foreground: var(--md-editor-popover-foreground, var(--vscode-editorWidget-foreground, #1f2328));
+    --primary: var(--md-editor-primary, var(--vscode-button-background, #0969da));
+    --primary-foreground: var(--md-editor-primary-foreground, var(--vscode-button-foreground, #ffffff));
+    --primary-hover: var(--md-editor-primary-hover, var(--vscode-button-hoverBackground, #0550ae));
+    --secondary: var(--md-editor-secondary, var(--vscode-button-secondaryBackground, #eaeef2));
+    --secondary-foreground: var(--md-editor-secondary-foreground, var(--vscode-button-secondaryForeground, #1f2328));
+    --muted: var(--md-editor-muted, var(--vscode-list-hoverBackground, rgb(175 184 193 / 20%)));
+    --muted-foreground: var(--md-editor-muted-foreground, var(--vscode-descriptionForeground, #59636e));
+    --accent: var(--md-editor-accent, var(--vscode-list-hoverBackground, rgb(175 184 193 / 20%)));
+    --accent-foreground: var(--md-editor-accent-foreground, var(--vscode-list-activeSelectionForeground, #1f2328));
+    --destructive: var(--md-editor-destructive, var(--vscode-errorForeground, #cf222e));
+    --border: var(--md-editor-border, var(--vscode-panel-border, rgb(175 184 193 / 40%)));
+    --input: var(--md-editor-input, var(--vscode-input-border, rgb(175 184 193 / 40%)));
+    --input-background: var(--md-editor-input-background, var(--vscode-input-background, #ffffff));
+    --placeholder: var(--md-editor-placeholder, var(--vscode-input-placeholderForeground, #818b98));
+    --ring: var(--md-editor-ring, var(--vscode-focusBorder, #0969da));
+    --code-background: var(--md-editor-code-background, var(--vscode-textCodeBlock-background, rgb(175 184 193 / 15%)));
+    --quote-background: var(
+        --md-editor-quote-background,
+        var(--vscode-textBlockQuote-background, rgb(175 184 193 / 10%))
+    );
+    --quote-border: var(--md-editor-quote-border, var(--vscode-textBlockQuote-border, rgb(175 184 193 / 40%)));
+    --link: var(--md-editor-link, var(--vscode-textLink-foreground, #0969da));
+    --font-ui: var(--md-editor-font-family, var(--vscode-font-family, sans-serif));
+    --font-code: var(--md-editor-font-code, var(--vscode-editor-font-family, monospace));
+    --font-size-ui: var(--md-editor-font-size, var(--vscode-font-size, 13px));
+    --widget-shadow: var(--md-editor-widget-shadow, var(--vscode-widget-shadow, 0 2px 8px rgb(0 0 0 / 16%)));
+    --radius: 0.625rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-ui);
+    font-size: var(--font-size-ui);
+}
+
+.md-editor-root.dark {
+    --background: var(--md-editor-background, var(--vscode-editor-background, #1f1f1f));
+    --foreground: var(--md-editor-foreground, var(--vscode-editor-foreground, #cccccc));
+    --card: var(--md-editor-card, var(--vscode-editorWidget-background, #252526));
+    --card-foreground: var(--md-editor-card-foreground, var(--vscode-editorWidget-foreground, #cccccc));
+    --popover: var(--md-editor-popover, var(--vscode-editorWidget-background, #252526));
+    --popover-foreground: var(--md-editor-popover-foreground, var(--vscode-editorWidget-foreground, #cccccc));
+    --primary: var(--md-editor-primary, var(--vscode-button-background, #0078d4));
+    --primary-foreground: var(--md-editor-primary-foreground, var(--vscode-button-foreground, #ffffff));
+    --primary-hover: var(--md-editor-primary-hover, var(--vscode-button-hoverBackground, #026ec1));
+    --secondary: var(--md-editor-secondary, var(--vscode-button-secondaryBackground, #3a3d41));
+    --secondary-foreground: var(--md-editor-secondary-foreground, var(--vscode-button-secondaryForeground, #ffffff));
+    --muted: var(--md-editor-muted, var(--vscode-list-hoverBackground, rgb(255 255 255 / 8%)));
+    --muted-foreground: var(--md-editor-muted-foreground, var(--vscode-descriptionForeground, #9d9d9d));
+    --accent: var(--md-editor-accent, var(--vscode-list-hoverBackground, rgb(255 255 255 / 8%)));
+    --accent-foreground: var(--md-editor-accent-foreground, var(--vscode-list-activeSelectionForeground, #cccccc));
+    --destructive: var(--md-editor-destructive, var(--vscode-errorForeground, #f48771));
+    --border: var(--md-editor-border, var(--vscode-panel-border, rgb(128 128 128 / 35%)));
+    --input: var(--md-editor-input, var(--vscode-input-border, rgb(128 128 128 / 35%)));
+    --input-background: var(--md-editor-input-background, var(--vscode-input-background, #3c3c3c));
+    --placeholder: var(--md-editor-placeholder, var(--vscode-input-placeholderForeground, #9d9d9d));
+    --ring: var(--md-editor-ring, var(--vscode-focusBorder, #007fd4));
+    --code-background: var(--md-editor-code-background, var(--vscode-textCodeBlock-background, rgb(255 255 255 / 6%)));
+    --quote-background: var(
+        --md-editor-quote-background,
+        var(--vscode-textBlockQuote-background, rgb(255 255 255 / 5%))
+    );
+    --quote-border: var(--md-editor-quote-border, var(--vscode-textBlockQuote-border, rgb(128 128 128 / 35%)));
+    --link: var(--md-editor-link, var(--vscode-textLink-foreground, #4daafc));
+    --widget-shadow: var(--md-editor-widget-shadow, var(--vscode-widget-shadow, 0 2px 8px rgb(0 0 0 / 36%)));
+}
+
+.md-editor-root .zhai-editor {
+    height: 100%;
+}
+
+.md-editor-root button:not(:disabled),
+.md-editor-root [role='button']:not(:disabled) {
+    cursor: pointer;
+}

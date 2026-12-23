@@ -1,7 +1,7 @@
 {
     "name": "@baiwanyi/mdeditor",
-    "displayName": "Markdown 富文本编辑器",
-    "description": "宿主无关的 React Markdown 富文本编辑器组件库，提供块级回写、划词批注、斜杠命令、主题定制与插件扩展",
+    "displayName": "MDEditor",
+    "description": "MDEditor — React Markdown 富文本编辑器：所见即所得、块级原文回写，支持划词批注、斜杠命令、表格与 AI 辅助写作。",
     "version": "0.1.0",
     "private": false,
     "license": "MIT",
@@ -21,7 +21,9 @@
         "tiptap",
         "react",
         "gfm",
-        "rich-text"
+        "rich-text",
+        "markdown-editor",
+        "vscode"
     ],
     "type": "module",
     "main": "./dist/index.cjs",

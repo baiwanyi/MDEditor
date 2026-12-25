@@ -89,7 +89,7 @@ mdeditor/
 
 `resolveTheme(theme, themes, isHostDark)` 输出完整令牌与 CSS 变量：
 
-- `auto`：依据 `document.body[data-vscode-theme-kind]` 与系统 `prefers-color-scheme` 选择 light/dark。
+- `auto`：按 `body[data-vscode-theme-kind]`、`html`/`body` 的 `color-scheme`、`dark` 类与系统 `prefers-color-scheme` 判定深浅，并监听宿主属性变化。
 - `light` / `dark`：内置令牌。
 - 自定义主题名：从 `options.themes` 取定义，与 `base` 内置令牌深合并。
 - 内联 `ThemeDefinition`：直接解析并命名为 `custom`。

@@ -132,7 +132,7 @@ const options = {
 - 属性：`data-md-editor-theme="<主题名或解析后的 light/dark>"`。
 - 变量：全部 29 个 `--md-editor-*` 内联写入根元素。
 - 样式入口：仅需引入 `@baiwanyi/mdeditor/styles.css`；默认样式与 `editor.css` 已合并于该文件。
-- 宿主主题跟随：`theme: 'auto'` 监听 `document.body[data-vscode-theme-kind]` 与系统 `prefers-color-scheme`。
+- 宿主主题跟随：`theme: 'auto'` 按 `body[data-vscode-theme-kind]` → `html`/`body` 的 `color-scheme` → `html`/`body` 的 `dark` 类 → 系统 `prefers-color-scheme` 判定深浅，并监听宿主 `class`、`style` 与 `data-vscode-theme-kind` 变化。
 
 ## 注意事项
 

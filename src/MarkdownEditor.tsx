@@ -19,7 +19,7 @@ import type { MarkdownEditorOptions } from '@/options/types'
 import { createEditorRuntime } from '@/plugins/runtime'
 import type { EditorRuntimeController } from '@/plugins/runtime'
 import { resolveTheme, validateThemeConfig } from '@/theme/resolveTheme'
-import type { ThemeDefinition, ThemeInput } from '@/theme/types'
+import type { ThemeBase, ThemeDefinition, ThemeInput } from '@/theme/types'
 import { TooltipProvider } from '@/ui/Tooltip'
 import './styles.css'
 import type { JSX, Ref } from 'react'
@@ -34,10 +34,26 @@ export interface MarkdownEditorProps {
 /** 判定为深色的宿主主题标识，high-contrast 同样使用深色底色 */
 const DARK_THEME_KINDS = ['vscode-dark', 'vscode-high-contrast']
 
+/** 读取根节点显式声明的 color-scheme：调用方切换明暗时会同步更新 html.style.colorScheme */
+function readHostColorScheme(): ThemeBase | null {
+    for (const element of [document.documentElement, document.body]) {
+        const scheme = element.style.colorScheme
+        if (scheme === 'dark' || scheme === 'light') {
+            return scheme
+        }
+    }
+    return null
+}
+
 /** 订阅宿主主题与系统配色变化，供 theme='auto' 解析使用 */
 function subscribeHostTheme(notify: () => void): () => void {
     const observer = new MutationObserver(notify)
-    observer.observe(document.body, { attributes: true, attributeFilter: ['data-vscode-theme-kind'] })
+    const options: MutationObserverInit = {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-vscode-theme-kind'],
+    }
+    observer.observe(document.documentElement, options)
+    observer.observe(document.body, options)
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     media.addEventListener('change', notify)
     return (): void => {
@@ -46,10 +62,20 @@ function subscribeHostTheme(notify: () => void): () => void {
     }
 }
 
-/** 读取宿主或系统是否偏好深色 */
+/** 读取宿主或系统是否偏好深色：VSCode 主题属性 > color-scheme > dark 类 > 系统偏好 */
 function getHostPrefersDark(): boolean {
-    const kind = document.body.dataset.vscodeThemeKind ?? ''
-    return DARK_THEME_KINDS.includes(kind) || (kind === '' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    const kind = document.body.dataset.vscodeThemeKind
+    if (kind !== undefined && kind !== '') {
+        return DARK_THEME_KINDS.includes(kind)
+    }
+    const scheme = readHostColorScheme()
+    if (scheme !== null) {
+        return scheme === 'dark'
+    }
+    if (document.documentElement.classList.contains('dark') || document.body.classList.contains('dark')) {
+        return true
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
 function useHostPrefersDark(): boolean {

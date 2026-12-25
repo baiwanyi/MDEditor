@@ -7,7 +7,7 @@
 import { act, cleanup, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createLocalHost } from '@/adapters/browser'
-import { EditorConfigError, MarkdownEditor, createMarkdownEditor } from '@/index'
+import { DARK_THEME_TOKENS, EditorConfigError, LIGHT_THEME_TOKENS, MarkdownEditor, createMarkdownEditor } from '@/index'
 import type { MarkdownEditorHandle, MarkdownEditorOptions, MarkdownEditorPlugin } from '@/index'
 
 beforeEach(() => {
@@ -174,5 +174,78 @@ describe('createMarkdownEditor', () => {
             instance.destroy()
             container.remove()
         }
+    })
+})
+
+describe('宿主明暗主题跟随', () => {
+    afterEach(() => {
+        document.documentElement.classList.remove('dark')
+        document.documentElement.style.colorScheme = ''
+        document.body.classList.remove('dark')
+        delete document.body.dataset.vscodeThemeKind
+    })
+
+    it('theme=auto 随 html.dark 与 colorScheme 变化切换根节点主题', async () => {
+        const host = createLocalHost({
+            load: (): Promise<{ content: string; version: number }> =>
+                Promise.resolve({ content: '# 标题', version: 1 }),
+            save: (): Promise<void> => Promise.resolve(),
+        })
+        const { container } = render(<MarkdownEditor options={{ host }} />)
+        const root = container.querySelector<HTMLElement>('.md-editor-root')
+        expect(root?.getAttribute('data-md-editor-theme')).toBe('light')
+
+        act(() => {
+            document.documentElement.classList.add('dark')
+        })
+        await waitFor(() => {
+            expect(root?.getAttribute('data-md-editor-theme')).toBe('dark')
+        })
+        expect(root?.classList.contains('dark')).toBe(true)
+        expect(root?.style.getPropertyValue('--md-editor-background')).toBe(DARK_THEME_TOKENS.background)
+
+        act(() => {
+            document.documentElement.classList.remove('dark')
+            document.documentElement.style.colorScheme = 'light'
+        })
+        await waitFor(() => {
+            expect(root?.getAttribute('data-md-editor-theme')).toBe('light')
+        })
+        expect(root?.classList.contains('dark')).toBe(false)
+        expect(root?.style.getPropertyValue('--md-editor-background')).toBe(LIGHT_THEME_TOKENS.background)
+    })
+
+    it('theme=auto 仍响应 body[data-vscode-theme-kind]', async () => {
+        const host = createLocalHost({
+            load: (): Promise<{ content: string; version: number }> =>
+                Promise.resolve({ content: '# 标题', version: 1 }),
+            save: (): Promise<void> => Promise.resolve(),
+        })
+        const { container } = render(<MarkdownEditor options={{ host }} />)
+        const root = container.querySelector<HTMLElement>('.md-editor-root')
+
+        act(() => {
+            document.body.dataset.vscodeThemeKind = 'vscode-dark'
+        })
+        await waitFor(() => {
+            expect(root?.getAttribute('data-md-editor-theme')).toBe('dark')
+        })
+    })
+
+    it('显式 theme 不随宿主明暗变化', async () => {
+        const host = createLocalHost({
+            load: (): Promise<{ content: string; version: number }> =>
+                Promise.resolve({ content: '# 标题', version: 1 }),
+            save: (): Promise<void> => Promise.resolve(),
+        })
+        const { container } = render(<MarkdownEditor options={{ host, theme: 'light' }} />)
+        const root = container.querySelector<HTMLElement>('.md-editor-root')
+
+        act(() => {
+            document.documentElement.classList.add('dark')
+        })
+        await new Promise((resolve) => setTimeout(resolve, 20))
+        expect(root?.getAttribute('data-md-editor-theme')).toBe('light')
+        expect(root?.classList.contains('dark')).toBe(false)
     })
 })

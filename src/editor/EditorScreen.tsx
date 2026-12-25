@@ -75,6 +75,7 @@ export function EditorScreen({ onReady }: EditorScreenProps): JSX.Element {
         [runtime],
     )
     const editor = useEditor({
+        immediatelyRender: false,
         extensions,
         content: '<p></p>',
         editorProps: {

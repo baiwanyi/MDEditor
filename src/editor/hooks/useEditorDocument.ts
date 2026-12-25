@@ -75,13 +75,13 @@ export interface EditorDocumentState extends EditorDocumentSnapshotState {
 }
 
 export function useEditorDocument(editor: Editor | null): EditorDocumentState {
-    const { host, runtime, syncDebounceMs } = useEditorContext()
+    const { host, runtime, syncDebounceMs, options } = useEditorContext()
     const [state, setState] = useState<EditorDocumentSnapshotState>({
         path: '',
         blocks: [],
     })
     const baselineRef = useRef<BlockBaseline[]>([])
-    const pathRef = useRef('')
+    const pathRef = useRef(options.path)
     const versionRef = useRef(0)
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
     /** 上次补拉快照的时间戳：路径为空时按最小间隔重试，既不空转也不永久放弃 */
@@ -114,7 +114,7 @@ export function useEditorDocument(editor: Editor | null): EditorDocumentState {
             // 图片资源前缀与文档版本无关：即使这次内容被版本去重跳过，也要先更新，
             // 否则图片会一直挂在空前缀上显示为裂图
             setAssetPrefix(snapshot.assetPrefix)
-            if (editor === null || (!force && snapshot.version <= versionRef.current)) {
+            if (editor === null || editor.isDestroyed || (!force && snapshot.version <= versionRef.current)) {
                 return
             }
             // 首次快照晚于用户输入时，setContent 会把这段输入整篇覆盖，且没有 path 可回写：

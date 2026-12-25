@@ -62,7 +62,7 @@ export function useEditorUpload(editor: Editor | null): void {
     )
 
     useEffect(() => {
-        if (editor === null) {
+        if (editor === null || editor.isDestroyed) {
             return
         }
         const dom = editor.view.dom
